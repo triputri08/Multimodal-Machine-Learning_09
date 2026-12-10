@@ -1,7 +1,9 @@
 import numpy as np, pandas as pd, json, re, time
 from pathlib import Path
 from PIL import Image
-import sys; R=Path(sys.argv[1] if len(sys.argv)>1 else 'Multimodal-Machine-Learning'); DIR=R/'M1/m1_pipeline'; C=R/'M1/cache'
+import sys; R=Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
+DIR=next((p for p in [R/'M1/m1_pipeline', R/'bundle-mahasiswa', R.parent/'bundle-mahasiswa'] if (p/'train.csv').exists()), R.parent/'bundle-mahasiswa')
+C=R/'M1/cache' if (R/'M1/cache'/'train_img.npy').exists() else R/'M2/cache'
 OUT=Path(sys.argv[2] if len(sys.argv)>2 else '.'); OUT.mkdir(exist_ok=True)
 l2=lambda x:x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-12)
 tr=pd.read_csv(DIR/'train.csv'); va=pd.read_csv(DIR/'val.csv')
